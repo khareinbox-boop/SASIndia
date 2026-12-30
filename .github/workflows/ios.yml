@@ -14,18 +14,26 @@ permissions:
 
 jobs:
   test:
-    runs-on: macos-26
-    timeout-minutes: 40
+    # Two Mac types, because GitHub is sometimes short of one of them.
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { mac: macos-15, xcode: /Applications/Xcode_26.3.app }
+          - { mac: macos-26-intel, xcode: '' }
+    runs-on: ${{ matrix.mac }}
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - name: Compile
-        timeout-minutes: 20
+        timeout-minutes: 35
         run: |
+          if [ -n "${{ matrix.xcode }}" ]; then sudo xcode-select -s "${{ matrix.xcode }}"; fi
           xcodebuild -version
           set -o pipefail
           xcodebuild build-for-testing -project ios/SASIndia.xcodeproj -scheme SASIndia \
-            -destination 'generic/platform=iOS Simulator' ARCHS=arm64 \
-            -derivedDataPath build -quiet 2>&1 | tee compile.log
+            -destination 'generic/platform=iOS Simulator' ARCHS="$(uname -m)" \
+            -derivedDataPath build -jobs 3 -quiet 2>&1 | tee compile.log
       - name: Check the main screens on a simulated iPhone
         timeout-minutes: 15
         run: |
@@ -37,7 +45,7 @@ jobs:
           print(max(phones, key=lambda p: [int(n) for n in p[0].split('iOS-')[1].split('-')])[1])")
           xcrun simctl bootstatus "$PHONE" -b
           xcodebuild test-without-building -project ios/SASIndia.xcodeproj -scheme SASIndia \
-            -destination "platform=iOS Simulator,id=$PHONE" ARCHS=arm64 \
+            -destination "platform=iOS Simulator,id=$PHONE" ARCHS="$(uname -m)" \
             -derivedDataPath build -resultBundlePath result.xcresult
       - name: Collect screenshots
         if: always()
@@ -49,7 +57,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: SASIndia-ios-test
+          name: SASIndia-ios-test-${{ matrix.mac }}
           path: out
 
   testflight:

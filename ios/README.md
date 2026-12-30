@@ -13,7 +13,8 @@ tabs and admin case alerts around the live pages of sasindia.org. Needs iOS 15 o
 
 ## Check that it builds (no Mac or Apple account needed)
 Push the repository and open the Actions tab. "Build iOS app" builds the app, opens the main
-screens on a simulated iPhone and saves screenshots in `SASIndia-ios-test`.
+screens on a simulated iPhone and saves screenshots in the `SASIndia-ios-test` downloads.
+If it says no runner was available, GitHub was short of Macs: press Re-run jobs later.
 
 On a Mac: open `SASIndia.xcodeproj` in Xcode 26.2 or later and press Run.
 

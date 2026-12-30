@@ -10,6 +10,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
+      ANDROID_USER_HOME: /home/runner/.android
       HAS_KEY: ${{ secrets.KEYSTORE_BASE64 != '' }}
     steps:
       - uses: actions/checkout@v4
@@ -17,6 +18,11 @@ jobs:
         with: { distribution: temurin, java-version: '17' }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.14.3' }
+      # Same test key each time, so a new test build installs over the old one.
+      - uses: actions/cache@v4
+        with:
+          path: /home/runner/.android/debug.keystore
+          key: debug-keystore-v1
       - name: Test APK
         run: gradle :app:assembleDebug --stacktrace
       - uses: actions/upload-artifact@v4
@@ -39,3 +45,22 @@ jobs:
         with:
           name: SASIndia-play-store-bundle
           path: app/build/outputs/bundle/release/*.aab
+
+  smoke-test:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: SASIndia-test-apk, path: apk }
+      - name: Allow hardware acceleration
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          script: python3 ci/smoke_test.py apk/*.apk

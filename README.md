@@ -11,6 +11,9 @@ install the APK on a phone. If a later test build won't install, uninstall the o
 
 **Android Studio:** open this folder, let it sync, press Run.
 
+## New case alerts and admin login
+See `docs/new-case-alerts.md`.
+
 ## Test before publishing
 1. Report a case: fill the form, record the video, pay. Try GPay, PhonePe, a card and net banking.
 2. Donate: a small payment, and check the receipt email.

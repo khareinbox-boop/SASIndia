@@ -14,6 +14,7 @@ import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
@@ -32,6 +33,7 @@ class WebPane extends FrameLayout {
     private final ProgressBar progress;
     private final LinearLayout offline;
     private WebView popup;
+    private boolean failed;
 
     WebPane(MainActivity app) {
         super(app);
@@ -51,6 +53,11 @@ class WebPane extends FrameLayout {
 
     void load(String url) {
         web.loadUrl(url);
+    }
+
+    /** True when this address is open and loaded properly, not an error page. */
+    boolean isShowing(String url) {
+        return !failed && url.equals(web.getUrl());
     }
 
     /** Returns false when there is nothing left to go back to. */
@@ -186,6 +193,18 @@ class WebPane extends FrameLayout {
         @Override
         public void onPageStarted(WebView view, String url, Bitmap icon) {
             progress.setVisibility(VISIBLE);
+            if (view == web) failed = false;
+        }
+
+        @Override
+        public void doUpdateVisitedHistory(WebView view, String url, boolean reload) {
+            if (view == web) app.onPageChanged(WebPane.this, url);
+        }
+
+        @Override
+        public void onReceivedHttpError(WebView view, WebResourceRequest request,
+                                        WebResourceResponse response) {
+            if (view == web && request.isForMainFrame()) failed = true;
         }
 
         @Override
@@ -196,7 +215,10 @@ class WebPane extends FrameLayout {
         @Override
         public void onReceivedError(WebView view, WebResourceRequest request,
                                     WebResourceError error) {
-            if (view == web && request.isForMainFrame()) offline.setVisibility(VISIBLE);
+            if (view == web && request.isForMainFrame()) {
+                failed = true;
+                offline.setVisibility(VISIBLE);
+            }
         }
 
         @Override

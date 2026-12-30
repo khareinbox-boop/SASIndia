@@ -1,6 +1,7 @@
 package org.sasindia.app;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.content.res.ColorStateList;
@@ -16,9 +17,11 @@ import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowInsets;
+import android.webkit.CookieManager;
 import android.webkit.PermissionRequest;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
+import android.webkit.WebStorage;
 import android.webkit.WebView;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
@@ -37,12 +40,15 @@ public class MainActivity extends Activity {
 
     private static final int REQ_FILE = 1;
     private static final int REQ_MEDIA = 2;
+    private static final int REQ_NOTIFY = 3;
+    private static final long SPLASH_MS = 2500;
 
-    private static final String[] TAB_NAMES = {"Home", "Report", "Track", "Donate", "Contact"};
+    private static final String[] TAB_NAMES = {"Home", "Report", "Track", "Donate", "Login"};
     private static final String[] TAB_PATHS =
-            {null, "/cases/register", "/cases/track", "/donate", "/contact"};
+            {null, "/cases/register", "/cases/track", "/donate", "/admin"};
+    private static final int TAB_ADMIN = 4;
     private static final int[] TAB_ICONS = {R.drawable.ic_home, R.drawable.ic_report,
-            R.drawable.ic_track, R.drawable.ic_donate, R.drawable.ic_contact};
+            R.drawable.ic_track, R.drawable.ic_donate, R.drawable.ic_login};
 
     private static final String[][] CATEGORIES = {
             {"Pet negligence", "/report/pet-negligence"},
@@ -71,6 +77,8 @@ public class MainActivity extends Activity {
 
     private FrameLayout content;
     private View home;
+    private View splash;
+    private View staffSection;
     private final TextView[] tabs = new TextView[TAB_NAMES.length];
     /** One pane per tab, so a half-filled case form survives a tab switch. Index 0 is
      *  the pane for pages opened from the home screen. */
@@ -122,8 +130,137 @@ public class MainActivity extends Activity {
 
         home = buildHome();
         content.addView(home, new FrameLayout.LayoutParams(-1, -1));
-        setContentView(root);
+
+        FrameLayout screen = new FrameLayout(this);
+        screen.addView(root, new FrameLayout.LayoutParams(-1, -1));
+        setContentView(screen);
         showTab(0);
+        refreshStaffViews();
+        if (AdminSession.isLoggedIn(this)) AdminSession.startAlerts(this);
+
+        if (wantsAdmin(getIntent())) {
+            showTab(TAB_ADMIN);
+        } else if (state == null) {
+            splash = buildSplash();
+            screen.addView(splash, new FrameLayout.LayoutParams(-1, -1));
+            splash.postDelayed(this::closeSplash, SPLASH_MS);
+        }
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        if (!wantsAdmin(intent)) return;
+        closeSplash();
+        // Reload so the case that triggered the alert is in the list.
+        if (panes[TAB_ADMIN] != null) panes[TAB_ADMIN].load(SITE + TAB_PATHS[TAB_ADMIN]);
+        showTab(TAB_ADMIN);
+    }
+
+    private static boolean wantsAdmin(Intent i) {
+        return i != null && "new_case".equals(i.getStringExtra("type"));
+    }
+
+    // ---- Opening screen ---------------------------------------------------------
+
+    private View buildSplash() {
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setGravity(Gravity.CENTER);
+        box.setBackgroundColor(getColor(R.color.navy));
+        box.setPadding(dp(32), dp(32), dp(32), dp(32));
+
+        ImageView logo = new ImageView(this);
+        logo.setImageResource(R.drawable.logo);
+        box.addView(logo, new LinearLayout.LayoutParams(dp(230), dp(191)));
+
+        TextView name = text("Society for Animal Safety (SAS) India", 22,
+                android.R.color.white, true);
+        name.setGravity(Gravity.CENTER);
+        name.setPadding(0, dp(28), 0, dp(8));
+        box.addView(name);
+
+        TextView tag = text("A core Animal Welfare litigation Organization", 16,
+                R.color.gold, false);
+        tag.setGravity(Gravity.CENTER);
+        box.addView(tag);
+
+        box.setOnClickListener(v -> closeSplash());
+        return box;
+    }
+
+    private void closeSplash() {
+        if (splash == null) return;
+        final View s = splash;
+        splash = null;
+        s.animate().alpha(0f).setDuration(250).withEndAction(
+                () -> ((ViewGroup) s.getParent()).removeView(s));
+    }
+
+    // ---- Admin login ------------------------------------------------------------
+
+    /** Called on every page change. The website sends signed-out visitors from /admin to
+     *  /admin/login, so the address shows whether an admin is signed in. */
+    void onPageChanged(WebPane pane, String url) {
+        if (!isOwnSite(Uri.parse(url))) return;
+        String path = Uri.parse(url).getPath();
+        if (path == null) return;
+        if (path.startsWith("/admin/login")) {
+            setLoggedIn(false);
+        } else if (path.equals("/admin") || path.startsWith("/admin/")) {
+            // Wait a moment in case the page is about to redirect to the login form.
+            pane.postDelayed(() -> {
+                if (!isDestroyed() && pane.isShowing(url)) setLoggedIn(true);
+            }, 1500);
+        }
+    }
+
+    private void setLoggedIn(boolean in) {
+        if (AdminSession.isLoggedIn(this) == in) return;
+        AdminSession.setLoggedIn(this, in);
+        CookieManager.getInstance().flush();
+        refreshStaffViews();
+        if (in) {
+            AdminSession.startAlerts(this);
+            askToNotify();
+        } else {
+            AdminSession.stopAlerts(this);
+        }
+    }
+
+    private void refreshStaffViews() {
+        boolean in = AdminSession.isLoggedIn(this);
+        staffSection.setVisibility(in ? View.VISIBLE : View.GONE);
+        tabs[TAB_ADMIN].setText(in ? "Admin" : TAB_NAMES[TAB_ADMIN]);
+    }
+
+    private void askToNotify() {
+        if (Build.VERSION.SDK_INT >= 33 && AdminSession.alertsAvailable(this)
+                && checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS)
+                != PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(new String[]{android.Manifest.permission.POST_NOTIFICATIONS},
+                    REQ_NOTIFY);
+        }
+    }
+
+    private void confirmLogout() {
+        new AlertDialog.Builder(this)
+                .setTitle("Log out of the admin panel?")
+                .setMessage("New case alerts will stop on this phone.")
+                .setNegativeButton("Cancel", null)
+                .setPositiveButton("Log out", (d, w) -> logout())
+                .show();
+    }
+
+    private void logout() {
+        closeHomePane();
+        if (panes[TAB_ADMIN] != null) discard(panes[TAB_ADMIN]);
+        CookieManager.getInstance().removeAllCookies(null);
+        WebStorage.getInstance().deleteAllData();
+        setLoggedIn(false);
+        showTab(0);
+        toast("You are logged out.");
     }
 
     // ---- Tabs -----------------------------------------------------------------
@@ -194,6 +331,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onPause() {
         for (WebPane p : panes) if (p != null) p.pause();
+        CookieManager.getInstance().flush(); // keep the login if the app is closed now
         super.onPause();
     }
 
@@ -245,6 +383,15 @@ public class MainActivity extends Activity {
         LinearLayout lists = new LinearLayout(this);
         lists.setOrientation(LinearLayout.VERTICAL);
         lists.setPadding(dp(16), dp(4), dp(16), dp(24));
+
+        LinearLayout staff = new LinearLayout(this);
+        staff.setOrientation(LinearLayout.VERTICAL);
+        LinearLayout staffCard = card(staff, "Staff");
+        addRow(staffCard, "Admin panel", v -> showTab(TAB_ADMIN), false);
+        addRow(staffCard, "Log out", v -> confirmLogout(), true);
+        lists.addView(staff);
+        staffSection = staff;
+
         addList(lists, "What are you reporting?", CATEGORIES);
         addList(lists, "Get involved", JOIN);
 
@@ -253,6 +400,7 @@ public class MainActivity extends Activity {
                 v -> openOutside(Uri.parse("tel:+919168566660")), false);
         addRow(call, "Email mail.sasindia@gmail.com",
                 v -> openOutside(Uri.parse("mailto:mail.sasindia@gmail.com")), true);
+        addRow(call, "Send us a message", v -> openFromHome("/contact"), true);
 
         addList(lists, "About & policies", INFO);
         page.addView(lists);

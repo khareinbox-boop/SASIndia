@@ -1,0 +1,371 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+		5A5000000000000000000002 /* FirebaseCore in Frameworks */ = {
+			isa = PBXBuildFile;
+			productRef = 5A5000000000000000000001 /* FirebaseCore */;
+		};
+		5A5000000000000000000004 /* FirebaseMessaging in Frameworks */ = {
+			isa = PBXBuildFile;
+			productRef = 5A5000000000000000000003 /* FirebaseMessaging */;
+		};
+		5A5000000000000000000007 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 5A5000000000000000000005 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 5A5000000000000000000006;
+			remoteInfo = SASIndia;
+		};
+		5A5000000000000000000008 /* SASIndia.app */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.application;
+			includeInIndex = 0;
+			path = SASIndia.app;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		5A5000000000000000000009 /* SASIndiaUITests.xctest */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.cfbundle;
+			includeInIndex = 0;
+			path = SASIndiaUITests.xctest;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		5A500000000000000000000A /* Info.plist */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.xml;
+			path = Info.plist;
+			sourceTree = "<group>";
+		};
+		5A500000000000000000000B /* SASIndia.entitlements */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.entitlements;
+			path = SASIndia.entitlements;
+			sourceTree = "<group>";
+		};
+		5A500000000000000000000C /* SASIndia */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = SASIndia;
+			sourceTree = "<group>";
+		};
+		5A500000000000000000000D /* SASIndiaUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = SASIndiaUITests;
+			sourceTree = "<group>";
+		};
+		5A5000000000000000000010 /* Main */ = {
+			isa = PBXGroup;
+			children = (
+				5A500000000000000000000C /* SASIndia */,
+				5A500000000000000000000D /* SASIndiaUITests */,
+				5A500000000000000000000E /* Config */,
+				5A500000000000000000000F /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		5A500000000000000000000E /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				5A500000000000000000000A /* Info.plist */,
+				5A500000000000000000000B /* SASIndia.entitlements */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+		5A500000000000000000000F /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				5A5000000000000000000008 /* SASIndia.app */,
+				5A5000000000000000000009 /* SASIndiaUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		5A5000000000000000000011 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5A5000000000000000000012 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5A5000000000000000000013 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5A5000000000000000000002 /* FirebaseCore in Frameworks */,
+				5A5000000000000000000004 /* FirebaseMessaging in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5A5000000000000000000014 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5A5000000000000000000015 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5A5000000000000000000016 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5A5000000000000000000006 /* SASIndia */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5A5000000000000000000017 /* Configurations */;
+			buildPhases = (
+				5A5000000000000000000011 /* Sources */,
+				5A5000000000000000000013 /* Frameworks */,
+				5A5000000000000000000012 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				5A500000000000000000000C /* SASIndia */,
+			);
+			name = SASIndia;
+			packageProductDependencies = (
+				5A5000000000000000000001 /* FirebaseCore */,
+				5A5000000000000000000003 /* FirebaseMessaging */,
+			);
+			productName = SASIndia;
+			productReference = 5A5000000000000000000008 /* SASIndia.app */;
+			productType = "com.apple.product-type.application";
+		};
+		5A500000000000000000001A /* SASIndiaUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5A5000000000000000000019 /* Configurations */;
+			buildPhases = (
+				5A5000000000000000000014 /* Sources */,
+				5A5000000000000000000016 /* Frameworks */,
+				5A5000000000000000000015 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				5A5000000000000000000018 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				5A500000000000000000000D /* SASIndiaUITests */,
+			);
+			name = SASIndiaUITests;
+			packageProductDependencies = (
+			);
+			productName = SASIndiaUITests;
+			productReference = 5A5000000000000000000009 /* SASIndiaUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		5A5000000000000000000018 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 5A5000000000000000000006 /* SASIndia */;
+			targetProxy = 5A5000000000000000000007 /* PBXContainerItemProxy */;
+		};
+		5A5000000000000000000005 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastUpgradeCheck = 2600;
+				TargetAttributes = {
+					5A5000000000000000000006 = {
+						CreatedOnToolsVersion = 26.0;
+					};
+					5A500000000000000000001A = {
+						CreatedOnToolsVersion = 26.0;
+						TestTargetID = 5A5000000000000000000006;
+					};
+				};
+			};
+			buildConfigurationList = 5A500000000000000000001B /* Configurations */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 5A5000000000000000000010;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				5A500000000000000000001C /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 5A500000000000000000000F /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				5A5000000000000000000006 /* SASIndia */,
+				5A500000000000000000001A /* SASIndiaUITests */,
+			);
+		};
+		5A500000000000000000001D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		5A500000000000000000001E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		5A500000000000000000001B /* Configurations */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5A500000000000000000001D /* Debug */,
+				5A500000000000000000001E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		5A500000000000000000001F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Config/SASIndia.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Config/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = "-ObjC";
+				PRODUCT_BUNDLE_IDENTIFIER = org.sasindia.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Debug;
+		};
+		5A5000000000000000000020 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Config/SASIndia.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Config/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = "-ObjC";
+				PRODUCT_BUNDLE_IDENTIFIER = org.sasindia.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Release;
+		};
+		5A5000000000000000000017 /* Configurations */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5A500000000000000000001F /* Debug */,
+				5A5000000000000000000020 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		5A5000000000000000000021 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = org.sasindia.app.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_TARGET_NAME = SASIndia;
+			};
+			name = Debug;
+		};
+		5A5000000000000000000022 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = org.sasindia.app.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_TARGET_NAME = SASIndia;
+			};
+			name = Release;
+		};
+		5A5000000000000000000019 /* Configurations */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5A5000000000000000000021 /* Debug */,
+				5A5000000000000000000022 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		5A500000000000000000001C /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 13.3.0;
+			};
+		};
+		5A5000000000000000000001 /* FirebaseCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 5A500000000000000000001C /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCore;
+		};
+		5A5000000000000000000003 /* FirebaseMessaging */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 5A500000000000000000001C /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseMessaging;
+		};
+	};
+	rootObject = 5A5000000000000000000005 /* Project object */;
+}

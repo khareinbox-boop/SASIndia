@@ -1,0 +1,80 @@
+name: Build iOS app
+on:
+  push:
+    paths: ['ios/**', '.github/workflows/ios.yml']
+  workflow_dispatch:
+    inputs:
+      testflight:
+        description: Send this build to TestFlight (needs the Apple secrets, see ios/README.md)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and check the main screens on a simulated iPhone
+        run: |
+          xcodebuild -version
+          PHONE=$(xcrun simctl list devices available -j | python3 -c "
+          import json, sys
+          runtimes = json.load(sys.stdin)['devices']
+          phones = [(r, d['udid']) for r, ds in runtimes.items() if '.iOS-' in r
+                    for d in ds if d['name'].startswith('iPhone')]
+          print(max(phones, key=lambda p: [int(n) for n in p[0].split('iOS-')[1].split('-')])[1])")
+          set -o pipefail
+          xcodebuild test -project ios/SASIndia.xcodeproj -scheme SASIndia \
+            -destination "platform=iOS Simulator,id=$PHONE" \
+            -derivedDataPath build -resultBundlePath result.xcresult \
+            | grep -vE '^\s+(cd|/Applications|export|builtin-)' 
+      - name: Collect screenshots
+        if: always()
+        run: |
+          mkdir -p out
+          xcrun xcresulttool export attachments --path result.xcresult --output-path out/screenshots || true
+          (cd build/Build/Products/Debug-iphonesimulator && zip -qry "$GITHUB_WORKSPACE/out/SASIndia-simulator.zip" SASIndia.app) || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: SASIndia-ios-test
+          path: out
+
+  testflight:
+    needs: test
+    if: github.event_name == 'workflow_dispatch' && inputs.testflight
+    runs-on: macos-26
+    timeout-minutes: 60
+    env:
+      TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+      KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build, sign and upload
+        env:
+          KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          for v in TEAM_ID KEY_ID ISSUER_ID KEY_P8; do
+            [ -n "${!v}" ] || { echo "::error::The Apple secrets are not set. See ios/README.md."; exit 1; }
+          done
+          KEY="$RUNNER_TEMP/AuthKey.p8"
+          printf '%s\n' "$KEY_P8" > "$KEY"
+          AUTH=(-allowProvisioningUpdates -authenticationKeyPath "$KEY"
+                -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER_ID")
+          xcodebuild archive -project ios/SASIndia.xcodeproj -scheme SASIndia \
+            -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/SASIndia.xcarchive" \
+            DEVELOPMENT_TEAM="$TEAM_ID" CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" "${AUTH[@]}"
+          plutil -create xml1 "$RUNNER_TEMP/export.plist"
+          plutil -insert method -string app-store-connect "$RUNNER_TEMP/export.plist"
+          plutil -insert destination -string upload "$RUNNER_TEMP/export.plist"
+          plutil -insert teamID -string "$TEAM_ID" "$RUNNER_TEMP/export.plist"
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/SASIndia.xcarchive" \
+            -exportPath "$RUNNER_TEMP/export" -exportOptionsPlist "$RUNNER_TEMP/export.plist" "${AUTH[@]}"
+      - name: Remove the key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/AuthKey.p8"

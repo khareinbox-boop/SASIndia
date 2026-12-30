@@ -14,21 +14,14 @@ permissions:
 
 jobs:
   test:
-    # Two Mac types, because GitHub is sometimes short of one of them.
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - { mac: macos-15, xcode: /Applications/Xcode_26.3.app }
-          - { mac: macos-26-intel, xcode: '' }
-    runs-on: ${{ matrix.mac }}
+    # Intel, because GitHub's Apple-chip Macs were often unavailable.
+    runs-on: macos-26-intel
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - name: Compile
         timeout-minutes: 35
         run: |
-          if [ -n "${{ matrix.xcode }}" ]; then sudo xcode-select -s "${{ matrix.xcode }}"; fi
           xcodebuild -version
           set -o pipefail
           xcodebuild build-for-testing -project ios/SASIndia.xcodeproj -scheme SASIndia \
@@ -57,7 +50,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: SASIndia-ios-test-${{ matrix.mac }}
+          name: SASIndia-ios-test
           path: out
 
   testflight:

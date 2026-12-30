@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "294067173343",
+    "project_id": "sas-india-app",
+    "storage_bucket": "sas-india-app.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:294067173343:android:9ce95b70961cbb84bff66a",
+        "android_client_info": {
+          "package_name": "org.sasindia.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB4q2NNk8jFv24BG_p7Gt7UR2bzP1W1rLc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

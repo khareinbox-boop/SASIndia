@@ -19,6 +19,14 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
+      - name: Download Firebase
+        run: |
+          for try in 1 2 3; do
+            xcodebuild -resolvePackageDependencies -project ios/SASIndia.xcodeproj \
+              -scheme SASIndia -derivedDataPath build && exit 0
+            sleep 10
+          done
+          exit 1
       - name: Compile
         timeout-minutes: 35
         run: |

@@ -14,7 +14,8 @@ permissions:
 
 jobs:
   test:
-    runs-on: macos-26
+    # Intel Macs: GitHub's Apple-chip Macs were too busy to pick this job up.
+    runs-on: macos-26-intel
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4

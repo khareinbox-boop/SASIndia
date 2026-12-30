@@ -1,0 +1,39 @@
+plugins { id "com.android.application" }
+
+def keystorePath = System.getenv("KEYSTORE_FILE")
+
+android {
+    namespace "org.sasindia.app"
+    compileSdk 36
+
+    defaultConfig {
+        applicationId "org.sasindia.app"   // permanent once published on Play
+        minSdk 24
+        targetSdk 36
+        versionCode 1                       // raise by 1 for every Play upload
+        versionName "1.0"
+    }
+
+    signingConfigs {
+        if (keystorePath) {
+            release {
+                storeFile file(keystorePath)
+                storePassword System.getenv("KEYSTORE_PASSWORD")
+                keyAlias System.getenv("KEY_ALIAS")
+                keyPassword System.getenv("KEY_PASSWORD")
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (keystorePath) signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

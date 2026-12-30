@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="navy">#0A0E4E</color>
+    <color name="indigo">#282B79</color>
+    <color name="gold">#EFB32B</color>
+    <color name="page">#F7F7FA</color>
+    <color name="muted">#475569</color>
+    <color name="line">#D9DCE8</color>
+    <color name="tab_off">#AEB4DC</color>
+</resources>
